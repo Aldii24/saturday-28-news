@@ -34,11 +34,14 @@ class PageTests(unittest.TestCase):
             self.assertIn(fact, first)
         stories = [
             line for line in first.splitlines()
-            if line.startswith("ALSO ") or line.startswith("CARD ") or line.startswith("STAT ")
+            if line.startswith("ALSO ") or line.startswith("CARD ") or line.startswith("STAT ") or line.startswith("LEAD ")
         ]
         self.assertEqual(sum(line.startswith("ALSO ") for line in stories), 27)
         self.assertEqual(sum(line.startswith("CARD ") for line in stories), 12)
         self.assertEqual(sum(line.startswith("STAT ") for line in stories), 6)
+        self.assertEqual(sum(line.startswith("LEAD ") for line in stories), 4)
+        self.assertIn("Myanmar: wedding strike", first)
+        self.assertIn("Netanyahu offers Eisenkot", first)
         self.assertFalse(any("Pacific Archer" in line for line in stories))
         self.assertIn("CHECK", first)
         self.assertIn("Thu 26", first)

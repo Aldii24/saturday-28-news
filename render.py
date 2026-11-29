@@ -374,6 +374,14 @@ STATS = (
     ("M6.7", "Kamchatka", "13:15 UTC"),
 )
 
+# Readable names for Saturday facts that otherwise sit only in the small also-list.
+LEAD = (
+    ("HOLODOMOR", "Zelensky lays wheat in Kyiv"),
+    ("29 SEATS", "Sarawak: GPS unopposed"),
+    ("26-8", "All Blacks beat England"),
+    ("POLE", "Russell, Qatar GP"),
+)
+
 DATE_CHECK = (
     "Every story happened on Saturday 28 November 2026, or was first reported that day. "
     "Left out as other days: United Fidelity Bank and Black Friday (Fri 27), the Pacific Archer strike (Thu 26, announced Fri 27), Spain's election (Sun 29), and Sunday's Crete figure of about 1,700 people over 48 hours. "
@@ -383,16 +391,27 @@ DATE_CHECK = (
 )
 
 
-def draw_stats(draw, y, h=26):
+def draw_stats(draw, y, h=44):
     n = len(STATS)
     gap = 6
     width = (1024 - 20 - gap * (n - 1)) / n
     for i, (big, mid, small) in enumerate(STATS):
         x = 10 + i * (width + gap)
         rr(draw, (px(x), px(y), px(x + width), px(y + h)), 3, CREAM, RULE, 1)
-        draw.text((px(x + 6), px(y + 1)), big, font=fnt(FGB, 12), fill=RED)
+        draw.text((px(x + 6), px(y + 2)), big, font=fnt(FGB, 20), fill=RED)
         caption = f"{mid} · {small}"
-        draw.text((px(x + 6), px(y + 15)), fit(draw, caption, fnt(FBB, 7), px(width - 12)), font=fnt(FBB, 7), fill=INK)
+        draw.text((px(x + 6), px(y + 26)), fit(draw, caption, fnt(FBB, 8), px(width - 12)), font=fnt(FBB, 8), fill=INK)
+
+
+def draw_lead(draw, y, h=26):
+    n = len(LEAD)
+    gap = 6
+    width = (1024 - 20 - gap * (n - 1)) / n
+    for i, (big, small) in enumerate(LEAD):
+        x = 10 + i * (width + gap)
+        rr(draw, (px(x), px(y), px(x + width), px(y + h)), 3, NAVY, None, 0)
+        draw.text((px(x + 8), px(y + 1)), big, font=fnt(FGB, 12), fill=GOLD)
+        draw.text((px(x + 8), px(y + 15)), fit(draw, small, fnt(FBB, 8), px(width - 16)), font=fnt(FBB, 8), fill=CREAM)
 
 
 def main():
@@ -408,18 +427,17 @@ def main():
     d.rectangle((0, px(26), W, px(30)), fill=GOLD)
 
     d.text((px(12), px(32)), "Saturday 28 November 2026", font=fnt(FGB, 26), fill=INK)
-    deck = "KMT keeps Taipei as the DPP takes 10 of 22  ·  Kunar school blast kills 10  ·  Russia claims 1,246 drones  ·  Victoria ends 12 years of Labor  ·  Kamchatka M6.7"
-    d.text((px(12), px(62)), fit(d, deck, fnt(FI, 10), px(1000)), font=fnt(FI, 10), fill=RED)
-    draw_stats(d, 76, 26)
+    draw_stats(d, 60, 44)
+    draw_lead(d, 106, 26)
 
-    d.rectangle((px(10), px(106), W - px(10), px(122)), fill=NAVY)
+    d.rectangle((px(10), px(134), W - px(10), px(150)), fill=NAVY)
     tf = fnt(FBB, 9)
-    d.text((px(16), px(109)), "SATURDAY IN UTC", font=tf, fill=GOLD)
+    d.text((px(16), px(137)), "SATURDAY IN UTC", font=tf, fill=GOLD)
     times = "05:00 Kunar blast    08:00 Taiwan polls shut    morning Victoria concedes    13:15 Kamchatka M6.7    17:30 LA M5.0    evening Libertadores    night Macy's parade, two days late"
-    d.text((px(148), px(109)), fit(d, times, tf, W - px(166)), font=tf, fill=CREAM)
+    d.text((px(148), px(137)), fit(d, times, tf, W - px(166)), font=tf, fill=CREAM)
 
     # Lead: Taiwan seat chart, plus the map of pictures 1-12.
-    hy, hh = 126, 148
+    hy, hh = 154, 148
     rr(d, (px(10), px(hy), px(708), px(hy + hh)), 5, CARD, RULE, 1)
     blit_scene(im, "taipei", (px(16), px(hy + 28), px(168), px(hy + hh - 8)))
     num_badge(d, 20, hy + 32, 1)
@@ -457,11 +475,11 @@ def main():
          "Two bodies and 41 people rescued off Gavdos. About 1,000 ashore, not Sunday's total.",
          "Reuters"),
         ("6", "SE ASIA", "AIR STRIKE", "REPORTED", "strike",
-         "A wedding strike kills about 21",
+         "Myanmar: wedding strike kills about 21",
          "A rescue group counted 21 dead at Moe Bye, five of them children.",
          "AFP, Guardian"),
         ("7", "MIDDLE EAST", "UNITY OFFER", "REPORTED", "talks",
-         "Eisenkot offered the first turn as PM",
+         "Netanyahu offers Eisenkot the first turn",
          "A rotating premiership if they form a unity government. They meet Sunday.",
          "Guardian, NYT"),
         ("8", "NORTH AMERICA", "QUAKE", "OFFICIAL", "quake",
@@ -492,7 +510,7 @@ def main():
 
     cw = (1024 - 20 - 18) / 4
     ch = 108
-    top = 278
+    top = 306
     for i, (num, region, field, badge, scene, title, body, source) in enumerate(cards):
         col, row = i % 4, i // 4
         x = 10 + col * (cw + 6)
@@ -513,7 +531,7 @@ def main():
         draw_lines(d, shown_body, (px(x + 5), ty), fnt(FR, 8), INK, px(10), 2)
         d.text((px(x + 5), px(y + ch - 12)), fit(d, source, fnt(FI, 7), px(cw - 10)), font=fnt(FI, 7), fill=MUTED)
 
-    also_top = 616
+    also_top = 644
     d.rectangle((px(10), px(also_top), W - px(10), px(also_top + 16)), fill=NAVY)
     d.text((px(16), px(also_top + 2)), "ALSO ON SATURDAY 28 NOVEMBER 2026", font=fnt(FBB, 9), fill=CREAM)
     d.text((px(360), px(also_top + 2)), "27 more. One line is one story, each with its source.", font=fnt(FR, 8), fill=(220, 210, 180))
@@ -553,7 +571,7 @@ def main():
     for i, (num, text, source) in enumerate(also):
         col, row = i % 2, i // 2
         x = 12 + col * (col_w + 8)
-        y = also_top + 18 + row * 15
+        y = also_top + 18 + row * 14
         d.rounded_rectangle((px(x), px(y), px(x + 18), px(y + 13)), radius=px(2), fill=NAVY)
         label = num
         lw = d.textlength(label, font=fnt(FBB, 7))
@@ -564,8 +582,8 @@ def main():
             clipped.append(line)
         d.text((px(x + 22), px(y - 1)), shown, font=af, fill=INK)
 
-    dy = 846
-    rr(d, (px(10), px(dy), px(1014), px(968)), 4, (255, 248, 240), RED, 1)
+    dy = 862
+    rr(d, (px(10), px(dy), px(1014), px(972)), 4, (255, 248, 240), RED, 1)
     d.text((px(18), px(dy + 3)), "DATE CHECK", font=fnt(FBB, 10), fill=RED)
     check = DATE_CHECK
     shown_check = wrap(d, check, fnt(FR, 8), px(980))
@@ -574,7 +592,7 @@ def main():
     draw_lines(d, shown_check, (px(18), px(dy + 16)), fnt(FR, 8), INK, px(11), 6)
 
     lx = 12
-    ly = 974
+    ly = 978
     lf = fnt(FBB, 8)
     for name, note in (
         ("OFFICIAL", "authority"),
@@ -595,6 +613,8 @@ def main():
     print("FACTS")
     for big, mid, small in STATS:
         print("STAT", big, mid, small)
+    for big, small in LEAD:
+        print("LEAD", big, small)
     for num, _region, _field, _badge, _scene, title, body, source in cards:
         print("CARD", num, title, body, source)
     for num, text, source in also:
