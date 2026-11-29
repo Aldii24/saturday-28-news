@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261128/Aldii24/saturday-28-news/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/Aldii24/saturday-28-news/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
-One page of Saturday 28 November 2026 world news. `main.ts` copies a 1024 by 1024 PNG to `/output/entry.png`. Forty-two stories, each dated that Saturday or first reported that day, across 12 regions, with a map, thirteen drawn scenes and a date check.
+One page of Saturday 28 November 2026 world news. `main.ts` copies a 1024 by 1024 PNG to `/output/entry.png`. Forty dated stories across 14 regions, with a seat chart, a map, thirteen drawn scenes and a date check.
 
 ## Run it
 
