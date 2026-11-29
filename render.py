@@ -390,9 +390,9 @@ def draw_stats(draw, y, h=26):
     for i, (big, mid, small) in enumerate(STATS):
         x = 10 + i * (width + gap)
         rr(draw, (px(x), px(y), px(x + width), px(y + h)), 3, CREAM, RULE, 1)
-        draw.text((px(x + 6), px(y + 2)), big, font=fnt(FGB, 22), fill=RED)
+        draw.text((px(x + 6), px(y + 1)), big, font=fnt(FGB, 12), fill=RED)
         caption = f"{mid} · {small}"
-        draw.text((px(x + 6), px(y + 30)), fit(draw, caption, fnt(FBB, 8), px(width - 12)), font=fnt(FBB, 8), fill=INK)
+        draw.text((px(x + 6), px(y + 15)), fit(draw, caption, fnt(FBB, 7), px(width - 12)), font=fnt(FBB, 7), fill=INK)
 
 
 def main():
@@ -410,26 +410,26 @@ def main():
     d.text((px(12), px(32)), "Saturday 28 November 2026", font=fnt(FGB, 26), fill=INK)
     deck = "KMT keeps Taipei as the DPP takes 10 of 22  ·  Kunar school blast kills 10  ·  Russia claims 1,246 drones  ·  Victoria ends 12 years of Labor  ·  Kamchatka M6.7"
     d.text((px(12), px(62)), fit(d, deck, fnt(FI, 10), px(1000)), font=fnt(FI, 10), fill=RED)
-    draw_stats(d, 76, 46)
+    draw_stats(d, 76, 26)
 
-    d.rectangle((px(10), px(126), W - px(10), px(142)), fill=NAVY)
+    d.rectangle((px(10), px(106), W - px(10), px(122)), fill=NAVY)
     tf = fnt(FBB, 9)
-    d.text((px(16), px(129)), "SATURDAY IN UTC", font=tf, fill=GOLD)
+    d.text((px(16), px(109)), "SATURDAY IN UTC", font=tf, fill=GOLD)
     times = "05:00 Kunar blast    08:00 Taiwan polls shut    morning Victoria concedes    13:15 Kamchatka M6.7    17:30 LA M5.0    evening Libertadores    night Macy's parade, two days late"
-    d.text((px(148), px(129)), fit(d, times, tf, W - px(166)), font=tf, fill=CREAM)
+    d.text((px(148), px(109)), fit(d, times, tf, W - px(166)), font=tf, fill=CREAM)
 
     # Lead: Taiwan seat chart, plus the map of pictures 1-12.
-    hy, hh = 146, 136
+    hy, hh = 126, 148
     rr(d, (px(10), px(hy), px(708), px(hy + hh)), 5, CARD, RULE, 1)
     blit_scene(im, "taipei", (px(16), px(hy + 28), px(168), px(hy + hh - 8)))
     num_badge(d, 20, hy + 32, 1)
     d.text((px(176), px(hy + 6)), "EAST ASIA  ·  LOCAL ELECTIONS", font=fnt(FBB, 8), fill=MUTED)
     pill(d, (px(560), px(hy + 4)), "OFFICIAL", fnt(FBB, 8), CREAM, NAVY)
     title = "KMT keeps Taipei. The DPP takes 10 of 22."
-    ty = draw_lines(d, wrap(d, title, fnt(FGB, 14), px(510)), (px(176), px(hy + 18)), fnt(FGB, 14), INK, px(16), 1)
-    seats(d, 176, hy + 40)
-    body = "Chiang 53.7%, Shen 45.7%, with 99.5% of precincts in. The DPP flipped Taichung. Kao Hung-an held Hsinchu. The nuclear vote passed. No uncertified percent."
-    ty = draw_lines(d, wrap(d, body, fnt(FR, 8), px(510)), (px(176), px(hy + 78)), fnt(FR, 8), INK, px(11), 3)
+    ty = draw_lines(d, wrap(d, title, fnt(FGB, 14), px(510)), (px(176), px(hy + 20)), fnt(FGB, 14), INK, px(16), 2)
+    seats(d, 176, hy + 54)
+    body = "Chiang Wan-an led Puma Shen about 53.7% to 45.7%, with 99.5% of precincts in. The DPP flipped Taichung. Independent Kao Hung-an held Hsinchu City. A same-day vote to restore nuclear power passed. No uncertified percent is printed."
+    ty = draw_lines(d, wrap(d, body, fnt(FR, 8), px(510)), (px(176), px(hy + 90)), fnt(FR, 8), INK, px(11), 3)
     d.text((px(176), px(hy + hh - 14)), "CNA tally, not yet the CEC certificate. Guardian, BBC, Focus Taiwan.", font=fnt(FI, 8), fill=MUTED)
 
     rr(d, (px(716), px(hy), px(1014), px(hy + hh)), 5, CARD, RULE, 1)
@@ -491,8 +491,8 @@ def main():
     ]
 
     cw = (1024 - 20 - 18) / 4
-    ch = 100
-    top = 286
+    ch = 108
+    top = 278
     for i, (num, region, field, badge, scene, title, body, source) in enumerate(cards):
         col, row = i % 4, i // 4
         x = 10 + col * (cw + 6)
@@ -513,7 +513,7 @@ def main():
         draw_lines(d, shown_body, (px(x + 5), ty), fnt(FR, 8), INK, px(10), 2)
         d.text((px(x + 5), px(y + ch - 12)), fit(d, source, fnt(FI, 7), px(cw - 10)), font=fnt(FI, 7), fill=MUTED)
 
-    also_top = 606
+    also_top = 616
     d.rectangle((px(10), px(also_top), W - px(10), px(also_top + 16)), fill=NAVY)
     d.text((px(16), px(also_top + 2)), "ALSO ON SATURDAY 28 NOVEMBER 2026", font=fnt(FBB, 9), fill=CREAM)
     d.text((px(360), px(also_top + 2)), "27 more. One line is one story, each with its source.", font=fnt(FR, 8), fill=(220, 210, 180))
@@ -553,7 +553,7 @@ def main():
     for i, (num, text, source) in enumerate(also):
         col, row = i % 2, i // 2
         x = 12 + col * (col_w + 8)
-        y = also_top + 18 + row * 14
+        y = also_top + 18 + row * 15
         d.rounded_rectangle((px(x), px(y), px(x + 18), px(y + 13)), radius=px(2), fill=NAVY)
         label = num
         lw = d.textlength(label, font=fnt(FBB, 7))
@@ -564,8 +564,8 @@ def main():
             clipped.append(line)
         d.text((px(x + 22), px(y - 1)), shown, font=af, fill=INK)
 
-    dy = 822
-    rr(d, (px(10), px(dy), px(1014), px(966)), 4, (255, 248, 240), RED, 1)
+    dy = 846
+    rr(d, (px(10), px(dy), px(1014), px(968)), 4, (255, 248, 240), RED, 1)
     d.text((px(18), px(dy + 3)), "DATE CHECK", font=fnt(FBB, 10), fill=RED)
     check = DATE_CHECK
     shown_check = wrap(d, check, fnt(FR, 8), px(980))
@@ -574,7 +574,7 @@ def main():
     draw_lines(d, shown_check, (px(18), px(dy + 16)), fnt(FR, 8), INK, px(11), 6)
 
     lx = 12
-    ly = 972
+    ly = 974
     lf = fnt(FBB, 8)
     for name, note in (
         ("OFFICIAL", "authority"),
