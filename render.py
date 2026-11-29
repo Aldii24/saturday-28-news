@@ -403,15 +403,27 @@ def draw_stats(draw, y, h=44):
         draw.text((px(x + 6), px(y + 26)), fit(draw, caption, fnt(FBB, 8), px(width - 12)), font=fnt(FBB, 8), fill=INK)
 
 
-def draw_lead(draw, y, h=26):
-    n = len(LEAD)
+def draw_lead(draw, rows, y, h=26):
+    n = len(rows)
     gap = 6
     width = (1024 - 20 - gap * (n - 1)) / n
-    for i, (big, small) in enumerate(LEAD):
+    for i, (big, small) in enumerate(rows):
         x = 10 + i * (width + gap)
         rr(draw, (px(x), px(y), px(x + width), px(y + h)), 3, NAVY, None, 0)
         draw.text((px(x + 8), px(y + 1)), big, font=fnt(FGB, 12), fill=GOLD)
         draw.text((px(x + 8), px(y + 15)), fit(draw, small, fnt(FBB, 8), px(width - 16)), font=fnt(FBB, 8), fill=CREAM)
+
+
+def vote_bar(draw, x, y, w=500, h=16):
+    """Chiang 53.7% and Shen 45.7% from the CNA tally. The sliver is everyone else."""
+    draw.rounded_rectangle((px(x), px(y), px(x + w), px(y + h)), radius=px(3), fill=(214, 208, 198))
+    blue_w = w * 0.537
+    green_w = w * 0.457
+    draw.rectangle((px(x), px(y), px(x + blue_w), px(y + h)), fill=BLUE)
+    draw.rectangle((px(x + blue_w), px(y), px(x + blue_w + green_w), px(y + h)), fill=GREEN)
+    lab = fnt(FBB, 8)
+    draw.text((px(x + 6), px(y + 3)), "Chiang 53.7%", font=lab, fill=CREAM)
+    draw.text((px(x + blue_w + 6), px(y + 3)), "Shen 45.7%", font=lab, fill=CREAM)
 
 
 def main():
@@ -428,7 +440,7 @@ def main():
 
     d.text((px(12), px(32)), "Saturday 28 November 2026", font=fnt(FGB, 26), fill=INK)
     draw_stats(d, 60, 44)
-    draw_lead(d, 106, 26)
+    draw_lead(d, LEAD, 106, 24)
 
     d.rectangle((px(10), px(134), W - px(10), px(150)), fill=NAVY)
     tf = fnt(FBB, 9)
@@ -445,9 +457,10 @@ def main():
     pill(d, (px(560), px(hy + 4)), "OFFICIAL", fnt(FBB, 8), CREAM, NAVY)
     title = "KMT keeps Taipei. The DPP takes 10 of 22."
     ty = draw_lines(d, wrap(d, title, fnt(FGB, 14), px(510)), (px(176), px(hy + 20)), fnt(FGB, 14), INK, px(16), 2)
-    seats(d, 176, hy + 54)
-    body = "Chiang Wan-an led Puma Shen about 53.7% to 45.7%, with 99.5% of precincts in. The DPP flipped Taichung. Independent Kao Hung-an held Hsinchu City. A same-day vote to restore nuclear power passed. No uncertified percent is printed."
-    ty = draw_lines(d, wrap(d, body, fnt(FR, 8), px(510)), (px(176), px(hy + 90)), fnt(FR, 8), INK, px(11), 3)
+    seats(d, 176, hy + 50)
+    vote_bar(d, 176, hy + 84, 500, 16)
+    body = "99.5% of precincts in. The DPP flipped Taichung. Kao Hung-an held Hsinchu. The nuclear vote passed. No uncertified percent."
+    ty = draw_lines(d, wrap(d, body, fnt(FR, 8), px(510)), (px(176), px(hy + 104)), fnt(FR, 8), INK, px(11), 2)
     d.text((px(176), px(hy + hh - 14)), "CNA tally, not yet the CEC certificate. Guardian, BBC, Focus Taiwan.", font=fnt(FI, 8), fill=MUTED)
 
     rr(d, (px(716), px(hy), px(1014), px(hy + hh)), 5, CARD, RULE, 1)
@@ -615,6 +628,7 @@ def main():
         print("STAT", big, mid, small)
     for big, small in LEAD:
         print("LEAD", big, small)
+    print("VOTE", "Chiang 53.7%", "Shen 45.7%")
     for num, _region, _field, _badge, _scene, title, body, source in cards:
         print("CARD", num, title, body, source)
     for num, text, source in also:
