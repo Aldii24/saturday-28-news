@@ -365,6 +365,36 @@ def seats(draw, x, y):
     draw.text((px(x + 162), px(y + 17)), "DPP 10, up from 5", font=lab, fill=GREEN)
 
 
+STATS = (
+    ("53.7%", "Chiang, Taipei", "CNA tally"),
+    ("10 dead", "Kunar students", "110 hurt"),
+    ("1,246", "drones claimed", "Moscow"),
+    ("12 yrs", "Labor ends", "Victoria"),
+    ("18-3", "sea court", "Falklands"),
+    ("M6.7", "Kamchatka", "13:15 UTC"),
+)
+
+DATE_CHECK = (
+    "Every story happened on Saturday 28 November 2026, or was first reported that day. "
+    "Left out as other days: United Fidelity Bank and Black Friday (Fri 27), the Pacific Archer strike (Thu 26, announced Fri 27), Spain's election (Sun 29), and Sunday's Crete figure of about 1,700 people over 48 hours. "
+    "No share closes: cash equity markets were shut. The 1,246 drones are Moscow's claim. The Gaza strike is disputed. "
+    "Taiwan's seats and the Chiang-Shen split are a CNA tally, not a CEC certificate. The nuclear vote passed; no percent is printed. "
+    "Kamchatka is the USGS figure, about 191 km deep. The New Zealand quake is 17:10 UTC, which is Sunday morning there. Times are UTC. All scenes are drawn for this page."
+)
+
+
+def draw_stats(draw, y, h=26):
+    n = len(STATS)
+    gap = 6
+    width = (1024 - 20 - gap * (n - 1)) / n
+    for i, (big, mid, small) in enumerate(STATS):
+        x = 10 + i * (width + gap)
+        rr(draw, (px(x), px(y), px(x + width), px(y + h)), 3, CREAM, RULE, 1)
+        draw.text((px(x + 6), px(y + 1)), big, font=fnt(FGB, 12), fill=RED)
+        caption = f"{mid} · {small}"
+        draw.text((px(x + 6), px(y + 15)), fit(draw, caption, fnt(FBB, 7), px(width - 12)), font=fnt(FBB, 7), fill=INK)
+
+
 def main():
     im = Image.new("RGB", (W, W), PAPER)
     d = ImageDraw.Draw(im)
@@ -377,29 +407,30 @@ def main():
     d.text((W - px(12) - d.textlength(right, font=rf), px(7)), right, font=rf, fill=(232, 214, 160))
     d.rectangle((0, px(26), W, px(30)), fill=GOLD)
 
-    d.text((px(12), px(34)), "Saturday 28 November 2026", font=fnt(FGB, 28), fill=INK)
+    d.text((px(12), px(32)), "Saturday 28 November 2026", font=fnt(FGB, 26), fill=INK)
     deck = "KMT keeps Taipei as the DPP takes 10 of 22  ·  Kunar school blast kills 10  ·  Russia claims 1,246 drones  ·  Victoria ends 12 years of Labor  ·  Kamchatka M6.7"
-    d.text((px(12), px(70)), fit(d, deck, fnt(FI, 11), px(1000)), font=fnt(FI, 11), fill=RED)
+    d.text((px(12), px(62)), fit(d, deck, fnt(FI, 10), px(1000)), font=fnt(FI, 10), fill=RED)
+    draw_stats(d, 76, 26)
 
-    d.rectangle((px(10), px(88), W - px(10), px(106)), fill=NAVY)
+    d.rectangle((px(10), px(106), W - px(10), px(122)), fill=NAVY)
     tf = fnt(FBB, 9)
-    d.text((px(16), px(92)), "SATURDAY IN UTC", font=tf, fill=GOLD)
+    d.text((px(16), px(109)), "SATURDAY IN UTC", font=tf, fill=GOLD)
     times = "05:00 Kunar blast    08:00 Taiwan polls shut    morning Victoria concedes    13:15 Kamchatka M6.7    17:30 LA M5.0    evening Libertadores    night Macy's parade, two days late"
-    d.text((px(148), px(92)), fit(d, times, tf, W - px(166)), font=tf, fill=CREAM)
+    d.text((px(148), px(109)), fit(d, times, tf, W - px(166)), font=tf, fill=CREAM)
 
     # Lead: Taiwan seat chart, plus the map of pictures 1-12.
-    hy, hh = 112, 156
+    hy, hh = 126, 148
     rr(d, (px(10), px(hy), px(708), px(hy + hh)), 5, CARD, RULE, 1)
     blit_scene(im, "taipei", (px(16), px(hy + 28), px(168), px(hy + hh - 8)))
     num_badge(d, 20, hy + 32, 1)
     d.text((px(176), px(hy + 6)), "EAST ASIA  ·  LOCAL ELECTIONS", font=fnt(FBB, 8), fill=MUTED)
     pill(d, (px(560), px(hy + 4)), "OFFICIAL", fnt(FBB, 8), CREAM, NAVY)
     title = "KMT keeps Taipei. The DPP takes 10 of 22."
-    ty = draw_lines(d, wrap(d, title, fnt(FGB, 15), px(510)), (px(176), px(hy + 24)), fnt(FGB, 15), INK, px(18), 2)
-    seats(d, 176, hy + 64)
-    body = "Chiang Wan-an led Puma Shen about 53.7% to 45.7%, with 99.5% of precincts in. The DPP flipped Taichung. Independent Kao Hung-an held Hsinchu City. A same-day vote to restore nuclear power passed. This page prints no percent the count has not certified."
-    ty = draw_lines(d, wrap(d, body, fnt(FR, 9), px(510)), (px(176), px(hy + 100)), fnt(FR, 9), INK, px(12), 3)
-    d.text((px(176), px(hy + hh - 16)), "CNA tally, not yet the CEC certificate. Guardian, BBC, Focus Taiwan.", font=fnt(FI, 8), fill=MUTED)
+    ty = draw_lines(d, wrap(d, title, fnt(FGB, 14), px(510)), (px(176), px(hy + 20)), fnt(FGB, 14), INK, px(16), 2)
+    seats(d, 176, hy + 54)
+    body = "Chiang Wan-an led Puma Shen about 53.7% to 45.7%, with 99.5% of precincts in. The DPP flipped Taichung. Independent Kao Hung-an held Hsinchu City. A same-day vote to restore nuclear power passed. No uncertified percent is printed."
+    ty = draw_lines(d, wrap(d, body, fnt(FR, 8), px(510)), (px(176), px(hy + 90)), fnt(FR, 8), INK, px(11), 3)
+    d.text((px(176), px(hy + hh - 14)), "CNA tally, not yet the CEC certificate. Guardian, BBC, Focus Taiwan.", font=fnt(FI, 8), fill=MUTED)
 
     rr(d, (px(716), px(hy), px(1014), px(hy + hh)), 5, CARD, RULE, 1)
     d.text((px(724), px(hy + 6)), "WHERE IT HAPPENED", font=fnt(FBB, 8), fill=NAVY)
@@ -411,78 +442,78 @@ def main():
     cards = [
         ("2", "SOUTH ASIA", "SCHOOL BLAST", "CONFIRMED", "school",
          "Blast beside an Afghan school kills 10",
-         "A mining-explosives depot blew up in Asadabad, Kunar. Ten students died and 110 people were wounded. Officials blamed negligence.",
+         "Ten students died and 110 were wounded in Asadabad. Officials blamed a mining firm's depot.",
          "AP, BBC, Guardian"),
         ("3", "UKRAINE", "DRONE CLAIM", "CLAIM", "drones",
          "Russia claims 1,246 drones downed",
-         "At least nine people were killed, seven of them at an enterprise in Nizhyn. The 1,246 figure is Moscow's claim, not an independent count.",
+         "At least nine people died, seven in Nizhyn. The 1,246 figure is Moscow's claim.",
          "CBS, SCMP, The Hindu"),
         ("4", "OCEANIA", "ELECTION", "CONFIRMED", "parliament",
          "Victoria ends 12 years of Labor",
-         "Jess Wilson is set to be premier. Ben Carroll conceded and lost his seat. First woman to win the job at a general election.",
+         "Jess Wilson is set to be premier. Ben Carroll conceded and lost his seat.",
          "ABC, Guardian"),
         ("5", "EUROPE", "SEA RESCUE", "CONFIRMED", "boats",
          "About 1,000 people reach Crete",
-         "Saturday's count: two bodies and 41 people rescued off Gavdos, and about 1,000 brought ashore. Not Sunday's 48-hour total.",
+         "Two bodies and 41 people rescued off Gavdos. About 1,000 ashore, not Sunday's total.",
          "Reuters"),
         ("6", "SE ASIA", "AIR STRIKE", "REPORTED", "strike",
          "A wedding strike kills about 21",
-         "A rescue group counted 21 dead at Moe Bye, five of them children. Witnesses said about 20. Other Saturday strikes hit Rakhine.",
+         "A rescue group counted 21 dead at Moe Bye, five of them children.",
          "AFP, Guardian"),
         ("7", "MIDDLE EAST", "UNITY OFFER", "REPORTED", "talks",
          "Eisenkot offered the first turn as PM",
-         "Netanyahu proposed a rotating premiership if they form a unity government. They were due to meet Sunday. Mandate runs to 6 Dec.",
+         "A rotating premiership if they form a unity government. They meet Sunday.",
          "Guardian, NYT"),
         ("8", "NORTH AMERICA", "QUAKE", "OFFICIAL", "quake",
          "M5.0 quake off Los Angeles",
-         "Saturday morning local time, a few miles west of Manhattan Beach. Widely felt, and followed by aftershocks.",
+         "Saturday morning there, a few miles west of Manhattan Beach. Widely felt.",
          "USGS, CBS"),
         ("9", "NORTH AMERICA", "PARADE", "CONFIRMED", "balloons",
          "Macy's parade, two days late",
-         "The Thanksgiving parade stepped off Saturday in New York. First postponement for weather in 100 years.",
+         "It stepped off Saturday in New York. First weather postponement in 100 years.",
          "Guardian"),
         ("10", "SOUTH ATLANTIC", "SEA COURT", "OFFICIAL", "court",
          "Sea court rejects Argentina, 18-3",
-         "ITLOS said it cannot halt the UK-Israeli Sea Lion oil project. It has no jurisdiction over who holds the Falklands.",
+         "ITLOS will not halt the UK-Israeli Sea Lion project. No ruling on the islands.",
          "AFP, BBC"),
         ("11", "LATIN AMERICA", "FINAL", "OFFICIAL", "pitch",
          "Palmeiras win a fourth Libertadores",
-         "1-0 against Estudiantes in Montevideo. Level with Flamengo as Brazil's most successful club in the competition.",
+         "1-0 against Estudiantes in Montevideo. Level with Flamengo.",
          "FIFA"),
         ("12", "AFRICA", "STATE FUNERAL", "OFFICIAL", "funeral",
          "South Africa buries Mlambo-Ngcuka",
-         "State funeral at eXesi in the Eastern Cape. She was 71, and the country's first woman deputy president. Ramaphosa gave the eulogy.",
+         "At eXesi in the Eastern Cape. She was 71, the first woman deputy president.",
          "SAnews, SA government"),
         ("13", "ORBIT", "HANDOVER", "OFFICIAL", "station",
          "Tiangong crews hand over the station",
-         "Shenzhou-23 and Shenzhou-24 held the ceremony Saturday. Pakistan's Muhammad Zeeshan Ali returns with Zhang Zhiyuan. Zhu Yangzhu stays for a year-long mission.",
+         "Shenzhou-23 and 24 met Saturday. Zeeshan Ali returns with Zhang Zhiyuan.",
          "CMSA, Xinhua"),
     ]
 
     cw = (1024 - 20 - 18) / 4
-    ch = 118
-    top = 274
+    ch = 108
+    top = 278
     for i, (num, region, field, badge, scene, title, body, source) in enumerate(cards):
         col, row = i % 4, i // 4
         x = 10 + col * (cw + 6)
         y = top + row * (ch + 5)
         rr(d, (px(x), px(y), px(x + cw), px(y + ch)), 4, CARD, RULE, 1)
-        blit_scene(im, scene, (px(x + 3), px(y + 3), px(x + cw - 3), px(y + 40)))
-        num_badge(d, x + 6, y + 6, num, 15)
+        blit_scene(im, scene, (px(x + 3), px(y + 3), px(x + cw - 3), px(y + 32)))
+        num_badge(d, x + 5, y + 5, num, 13)
         fg, bg = BADGE[badge]
-        pill(d, (px(x + cw - 72), px(y + 6)), badge, fnt(FBB, 7), bg, fg)
-        d.text((px(x + 6), px(y + 42)), f"{region}  ·  {field}", font=fnt(FBB, 7), fill=MUTED)
-        shown_title = wrap(d, title, fnt(FBB, 11), px(cw - 12))
+        pill(d, (px(x + cw - 68), px(y + 4)), badge, fnt(FBB, 7), bg, fg)
+        d.text((px(x + 5), px(y + 34)), f"{region}  ·  {field}", font=fnt(FBB, 7), fill=MUTED)
+        shown_title = wrap(d, title, fnt(FBB, 10), px(cw - 10))
         if len(shown_title) > 2:
             clipped.append(title)
-        ty = draw_lines(d, shown_title, (px(x + 6), px(y + 54)), fnt(FBB, 11), INK, px(13), 2)
-        shown_body = wrap(d, body, fnt(FR, 8), px(cw - 12))
-        if len(shown_body) > 3:
+        ty = draw_lines(d, shown_title, (px(x + 5), px(y + 44)), fnt(FBB, 10), INK, px(12), 2)
+        shown_body = wrap(d, body, fnt(FR, 8), px(cw - 10))
+        if len(shown_body) > 2:
             clipped.append(body)
-        draw_lines(d, shown_body, (px(x + 6), ty), fnt(FR, 8), INK, px(10), 3)
-        d.text((px(x + 6), px(y + ch - 13)), fit(d, source, fnt(FI, 7), px(cw - 12)), font=fnt(FI, 7), fill=MUTED)
+        draw_lines(d, shown_body, (px(x + 5), ty), fnt(FR, 8), INK, px(10), 2)
+        d.text((px(x + 5), px(y + ch - 12)), fit(d, source, fnt(FI, 7), px(cw - 10)), font=fnt(FI, 7), fill=MUTED)
 
-    also_top = 640
+    also_top = 616
     d.rectangle((px(10), px(also_top), W - px(10), px(also_top + 16)), fill=NAVY)
     d.text((px(16), px(also_top + 2)), "ALSO ON SATURDAY 28 NOVEMBER 2026", font=fnt(FBB, 9), fill=CREAM)
     d.text((px(360), px(also_top + 2)), "27 more. One line is one story, each with its source.", font=fnt(FR, 8), fill=(220, 210, 180))
@@ -492,7 +523,7 @@ def main():
         ("15", "Gaza: a strike killed two MSF guards; Israel and MSF disagree who they were.", "Guardian"),
         ("16", "West Bank: settlers wound 6 and seize 3 homes near Ramallah.", "AA"),
         ("17", "Saudis intercept missiles; Houthis claim Riyadh airport and Jazan.", "Straits Times"),
-        ("18", "US fires on the Palau-flagged Pacific Archer in the Gulf of Oman.", "PBS"),
+        ("18", "Sarawak: 168 candidates nominated. GPS takes 29 of 82 seats unopposed.", "Bernama"),
         ("19", "Somali gunmen hijack the Panama-flagged Marsa Virgo off Yemen.", "AFP"),
         ("20", "Yemen: the government hits Houthis; the UN says 1.8m face hunger.", "Al Jazeera"),
         ("21", "Tirana: protesters demand Rama quit; at least 30 hurt, 3 arrested.", "AFP"),
@@ -502,19 +533,19 @@ def main():
         ("25", "A Paris march cites 149 femicides in France this year.", "France 24"),
         ("26", "Canada's top court largely upholds Quebec's Bill 21.", "DW"),
         ("27", "Britain's benefits department confirms a cyberattack.", "Guardian"),
-        ("28", "Norse Atlantic files for bankruptcy over fuel costs.", "DW"),
+        ("28", "London: the All Blacks beat England 26-8.", "BBC"),
         ("29", "Taiwan: a same-day vote to restore nuclear power passes.", "Focus Taiwan"),
-        ("30", "Brent near $91 as Houthi attacks tighten supply.", "CNBC"),
+        ("30", "Tokyo: Ilia Malinin wins the NHK Trophy with 305.31.", "Reuters"),
         ("31", "OpenAI countersues Apple over trade secrets.", "BBC"),
         ("32", "Russia extends its jet-fuel export ban to 31 March 2027.", "AA"),
         ("33", "Islamabad: the Mecca alliance's defense committee meets.", "AA"),
         ("34", "El Nino: rivers overflow in Peru and Ecuador.", "Guardian"),
         ("35", "EPA: no extra lead in Iowa water after a 25 Nov blast.", "Guardian"),
         ("36", "UEFA opens cases after violence at two European matches.", "AA"),
-        ("37", "Halk TV's owner says officials \"destroyed\" the channel.", "BBC"),
-        ("38", "A report says Iran used Starlink against the US.", "TechCrunch"),
-        ("39", "A Trump crackdown hits climate-displaced Guatemalans.", "Guardian"),
-        ("40", "Experts discuss unconfirmed AI work on encryption math.", "Guardian"),
+        ("37", "Kyiv marks Holodomor Remembrance Day. Zelensky lays wheat at the museum.", "Ukrinform"),
+        ("38", "Algeria elects local councils. About 24.2 million can vote. No turnout percent here.", "APS"),
+        ("39", "USGS: M5.5 at 17:10 UTC, 189 km north of Hicks Bay, New Zealand.", "USGS"),
+        ("40", "Qatar GP: George Russell takes pole. Mercedes locks the front row.", "Reuters"),
     ]
     assert len(also) == 27
     col_w = (1024 - 28) / 2
@@ -522,7 +553,7 @@ def main():
     for i, (num, text, source) in enumerate(also):
         col, row = i % 2, i // 2
         x = 12 + col * (col_w + 8)
-        y = also_top + 20 + row * 16
+        y = also_top + 18 + row * 15
         d.rounded_rectangle((px(x), px(y), px(x + 18), px(y + 13)), radius=px(2), fill=NAVY)
         label = num
         lw = d.textlength(label, font=fnt(FBB, 7))
@@ -533,20 +564,17 @@ def main():
             clipped.append(line)
         d.text((px(x + 22), px(y - 1)), shown, font=af, fill=INK)
 
-    dy = 888
-    rr(d, (px(10), px(dy), px(1014), px(972)), 4, (255, 248, 240), RED, 1)
-    d.text((px(18), px(dy + 4)), "DATE CHECK", font=fnt(FBB, 10), fill=RED)
-    check = (
-        "Every story happened on Saturday 28 November 2026, or was first reported that day. "
-        "Left out as other days: United Fidelity Bank (Fri 27), Black Friday sales (Fri 27), Spain's election (Sun 29), and Sunday's Crete figure of about 1,700 people over 48 hours. "
-        "No share closes: cash equity markets were shut. The 1,246 drones are Moscow's claim. The Gaza strike is disputed. "
-        "Taiwan's seats and the Chiang-Shen split are a CNA tally, not a CEC certificate. The nuclear vote passed; no percent is printed. "
-        "Kamchatka is the USGS figure, about 191 km deep. Times are UTC. All scenes are drawn for this page."
-    )
-    draw_lines(d, wrap(d, check, fnt(FR, 8), px(980)), (px(18), px(dy + 20)), fnt(FR, 8), INK, px(11), 5)
+    dy = 846
+    rr(d, (px(10), px(dy), px(1014), px(968)), 4, (255, 248, 240), RED, 1)
+    d.text((px(18), px(dy + 3)), "DATE CHECK", font=fnt(FBB, 10), fill=RED)
+    check = DATE_CHECK
+    shown_check = wrap(d, check, fnt(FR, 8), px(980))
+    if len(shown_check) > 6:
+        clipped.append(check)
+    draw_lines(d, shown_check, (px(18), px(dy + 16)), fnt(FR, 8), INK, px(11), 6)
 
     lx = 12
-    ly = 980
+    ly = 974
     lf = fnt(FBB, 8)
     for name, note in (
         ("OFFICIAL", "authority"),
@@ -563,6 +591,15 @@ def main():
         print("CLIPPED", len(clipped))
         for c in clipped:
             print(" -", c)
+
+    print("FACTS")
+    for big, mid, small in STATS:
+        print("STAT", big, mid, small)
+    for num, _region, _field, _badge, _scene, title, body, source in cards:
+        print("CARD", num, title, body, source)
+    for num, text, source in also:
+        print("ALSO", num, text, source)
+    print("CHECK", check)
 
     out = im.resize((L, L), Image.Resampling.LANCZOS)
     out.save("entry.png", "PNG", optimize=True)
