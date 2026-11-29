@@ -36,8 +36,7 @@ class PageTests(unittest.TestCase):
             line for line in first.splitlines()
             if line.startswith("ALSO ") or line.startswith("CARD ") or line.startswith("STAT ") or line.startswith("LEAD ")
         ]
-        self.assertEqual(sum(line.startswith("ALSO ") for line in stories), 28)
-        self.assertIn("Palestinian elections in early 2027", first)
+        self.assertEqual(sum(line.startswith("ALSO ") for line in stories), 27)
         self.assertEqual(sum(line.startswith("CARD ") for line in stories), 12)
         self.assertEqual(sum(line.startswith("STAT ") for line in stories), 6)
         self.assertEqual(sum(line.startswith("LEAD ") for line in stories), 4)

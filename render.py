@@ -421,7 +421,7 @@ def main():
     # Mast
     d.rectangle((0, 0, W, px(26)), fill=NAVY)
     d.text((px(12), px(5)), "THE WORLD IN ONE DAY", font=fnt(FBB, 12), fill=CREAM)
-    right = "41 DATED STORIES   ·   14 REGIONS   ·   13 DRAWN SCENES"
+    right = "40 DATED STORIES   ·   14 REGIONS   ·   13 DRAWN SCENES"
     rf = fnt(FBB, 9)
     d.text((W - px(12) - d.textlength(right, font=rf), px(7)), right, font=rf, fill=(232, 214, 160))
     d.rectangle((0, px(26), W, px(30)), fill=GOLD)
@@ -534,7 +534,7 @@ def main():
     also_top = 644
     d.rectangle((px(10), px(also_top), W - px(10), px(also_top + 16)), fill=NAVY)
     d.text((px(16), px(also_top + 2)), "ALSO ON SATURDAY 28 NOVEMBER 2026", font=fnt(FBB, 9), fill=CREAM)
-    d.text((px(360), px(also_top + 2)), "28 more. One line is one story, each with its source.", font=fnt(FR, 8), fill=(220, 210, 180))
+    d.text((px(360), px(also_top + 2)), "27 more. One line is one story, each with its source.", font=fnt(FR, 8), fill=(220, 210, 180))
 
     also = [
         ("14", "Kamchatka: USGS M6.7 at 13:15 UTC, 62 km NNW of Yelizovo, about 191 km deep.", "USGS"),
@@ -564,9 +564,8 @@ def main():
         ("38", "Algeria elects local councils. About 24.2 million can vote. No turnout percent here.", "APS"),
         ("39", "USGS: M5.5 at 17:10 UTC, 189 km north of Hicks Bay, New Zealand.", "USGS"),
         ("40", "Qatar GP: George Russell takes pole. Mercedes locks the front row.", "Reuters"),
-        ("41", "Eight countries urge Palestinian elections in early 2027. The Nov. 28 vote had been postponed.", "Reuters"),
     ]
-    assert len(also) == 28
+    assert len(also) == 27
     col_w = (1024 - 28) / 2
     af = fnt(FR, 9)
     for i, (num, text, source) in enumerate(also):
